@@ -1,0 +1,16 @@
+[project]
+name = "upstox-algo"
+version = "0.1.0"
+description = "Beginner-friendly Upstox algo trading skeleton with paper-first workflow."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "requests>=2.32.0",
+  "pandas>=2.2.0",
+  "pydantic>=2.7.0",
+  "pyyaml>=6.0.0",
+]
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
