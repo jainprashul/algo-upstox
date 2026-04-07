@@ -1,5 +1,10 @@
 from __future__ import annotations
 
+"""Small Upstox API wrapper.
+
+Keeps HTTP details in one place so strategy and engine code stay clean.
+"""
+
 import os
 from typing import Any
 
@@ -49,5 +54,11 @@ class UpstoxClient:
     def get_historical_candles(self, instrument_token: str, interval: str, to_date: str) -> dict[str, Any]:
         url = f"{self.base_url}/historical-candle/{instrument_token}/{interval}/{to_date}"
         response = requests.get(url, headers=self._headers(), timeout=10)
+        response.raise_for_status()
+        return response.json()
+
+    def search_instruments(self, query: str) -> dict[str, Any]:
+        url = f"{self.base_url}/search/instruments"
+        response = requests.get(url, headers=self._headers(), params={"query": query}, timeout=10)
         response.raise_for_status()
         return response.json()

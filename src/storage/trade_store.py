@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+"""Save completed trades to CSV for easy review in Excel/Pandas."""
+
 from pathlib import Path
 
 import pandas as pd

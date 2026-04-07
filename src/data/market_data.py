@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+"""Convert raw Upstox candle payloads into clean local structures."""
+
 from datetime import datetime
 from typing import Any
 
@@ -11,6 +13,7 @@ from src.models import Candle
 def candles_from_upstox(raw: dict[str, Any]) -> list[Candle]:
     rows = raw.get("data", {}).get("candles", [])
     candles: list[Candle] = []
+    # Upstox returns list rows; unpack into named Candle fields.
     for row in rows:
         ts, o, h, l, c, v, _oi = row
         candles.append(

@@ -1,5 +1,11 @@
 from __future__ import annotations
 
+"""Order execution switchboard.
+
+In paper mode we fake fills.
+In live mode we forward orders to Upstox.
+"""
+
 from datetime import datetime
 from typing import Protocol
 from uuid import uuid4
@@ -14,6 +20,7 @@ class Broker(Protocol):
 
 class PaperBroker:
     def place_market_order(self, instrument_token: str, qty: int, side: str) -> dict:
+        # Paper fills immediately so testing is deterministic and simple.
         return {
             "status": "success",
             "data": {"order_id": f"paper-{uuid4().hex[:12]}"},
@@ -30,6 +37,7 @@ class ExecutionRouter:
         self.live_broker = live_broker
 
     def place_market_order(self, instrument_token: str, qty: int, side: str) -> Order:
+        # One entry point for order placement keeps strategy code broker-agnostic.
         if self.mode == "live":
             if self.live_broker is None:
                 raise RuntimeError("Live mode enabled but live broker is missing.")

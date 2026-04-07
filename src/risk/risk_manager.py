@@ -1,5 +1,11 @@
 from __future__ import annotations
 
+"""Risk rules for when and how much to trade.
+
+This module prevents oversized trades and forces the strategy to stop
+when daily loss or losing streak limits are breached.
+"""
+
 from dataclasses import dataclass
 
 
@@ -19,6 +25,7 @@ class RiskManager:
         self.stop_loss_pct = float(risk_cfg["stop_loss_pct"])
 
     def can_trade(self, state: RiskState, open_positions: int) -> tuple[bool, str]:
+        # Daily loss cap: stop trading for the day after crossing threshold.
         max_loss_amount = state.day_start_equity * (self.daily_max_loss_pct / 100.0)
         if state.day_realized_pnl <= -max_loss_amount:
             return False, "Daily max loss reached"
@@ -29,6 +36,7 @@ class RiskManager:
         return True, "OK"
 
     def position_size(self, equity: float, entry_price: float) -> int:
+        # Position sizing uses "risk per trade / stop distance".
         risk_amount = equity * (self.per_trade_risk_pct / 100.0)
         sl_distance = entry_price * (self.stop_loss_pct / 100.0)
         if sl_distance <= 0:

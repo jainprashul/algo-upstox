@@ -1,5 +1,10 @@
 from __future__ import annotations
 
+"""Reusable backtest calculations.
+
+This module is intentionally small so the CLI/report layer can stay simple.
+"""
+
 import pandas as pd
 
 from src.strategy.ema_crossover import generate_signal
@@ -12,6 +17,7 @@ def run_simple_backtest(
     entry_price = 0.0
     trades: list[float] = []
 
+    # Start only after enough candles are available for EMA and volume windows.
     for i in range(max(ema_slow + 2, volume_window + 2), len(df)):
         window = df.iloc[: i + 1]
         signal = generate_signal(window, ema_fast=ema_fast, ema_slow=ema_slow, volume_window=volume_window)

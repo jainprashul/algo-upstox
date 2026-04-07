@@ -1,5 +1,10 @@
 from __future__ import annotations
 
+"""Shared data shapes used across the project.
+
+These dataclasses make data flow explicit and easier to debug.
+"""
+
 from dataclasses import dataclass
 from datetime import datetime
 from typing import Literal, Optional

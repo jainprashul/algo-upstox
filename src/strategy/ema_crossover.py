@@ -1,5 +1,13 @@
 from __future__ import annotations
 
+"""Beginner-friendly EMA crossover strategy.
+
+This module turns candle data into one of three actions:
+- ENTER_LONG: buy signal
+- EXIT_LONG: exit signal
+- HOLD: do nothing
+"""
+
 import pandas as pd
 
 from src.models import Signal
@@ -14,6 +22,8 @@ def generate_signal(df: pd.DataFrame, ema_fast: int, ema_slow: int, volume_windo
     work["ema_slow"] = work["close"].ewm(span=ema_slow, adjust=False).mean()
     work["vol_mean"] = work["volume"].rolling(volume_window).mean()
 
+    # We compare the previous bar and current bar to detect a *new* cross.
+    # This avoids repeatedly firing the same signal on every candle.
     prev = work.iloc[-2]
     curr = work.iloc[-1]
     volume_ok = curr["volume"] > curr["vol_mean"]

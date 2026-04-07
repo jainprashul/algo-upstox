@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+"""Operational helpers: append alerts and read kill-switch status."""
+
 from datetime import datetime
 from pathlib import Path
 
