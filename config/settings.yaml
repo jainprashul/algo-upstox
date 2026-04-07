@@ -6,6 +6,7 @@ app:
 instrument:
   symbol: NIFTYBEES
   exchange: NSE_EQ
+  instrument_token: "" # optional override; auto-resolved in live mode when blank
   timeframe_minutes: 15
 
 session:

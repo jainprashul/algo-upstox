@@ -40,3 +40,17 @@ def run_simple_backtest(
         "expectancy": expectancy,
         "pnl": float(sum(trades)),
     }
+
+
+def compute_max_drawdown(trade_pnls: list[float]) -> float:
+    if not trade_pnls:
+        return 0.0
+    equity = 0.0
+    peak = 0.0
+    max_dd = 0.0
+    for pnl in trade_pnls:
+        equity += pnl
+        peak = max(peak, equity)
+        drawdown = peak - equity
+        max_dd = max(max_dd, drawdown)
+    return max_dd
